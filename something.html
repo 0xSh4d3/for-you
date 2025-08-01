@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Her</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: black;
+      color: white;
+      font-family: 'La Belle Aurore', cursive;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      padding: 50px 20px;
+    }
+
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      width: 2px;
+      height: 2px;
+      animation: twinkle 2s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+
+    .letter {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      font-size: 1.5rem;
+      line-height: 2.2rem;
+      opacity: 0;
+      margin-top: 80px;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .reveal-btn {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid white;
+      color: white;
+      padding: 12px 24px;
+      font-size: 1.2rem;
+      font-family: 'La Belle Aurore', cursive;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: background 0.3s, transform 0.3s, opacity 1s;
+    }
+
+    .reveal-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.05);
+    }
+
+    .timeline-section {
+      margin-top: 100px;
+      width: 200%;
+      max-width: 800px;
+      display: none;
+      z-index: 1;
+      padding : 10px;
+    }
+
+    .timeline-section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    .timeline {
+      position: relative;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.2);
+      margin:  100px auto;
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .event {
+      position: absolute;
+      top: -40px;
+      transform: translateX(-50%);
+      text-align: center;
+      width: 80px;
+    }
+
+    .dot {
+      width: 5px;
+      height: 5px;
+      background: white;
+      border-radius: 50%;
+      margin: 0 auto;
+    }
+
+    .label {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      max-width: 100px;
+
+    }
+
+    .event1 { left: 10%; }
+    .event2 { left: 30%; }
+    .event3 { left: 50%; }
+    .event4 { left: 70%; }
+    .event5 { left: 90%; }
+
+    @media (max-width: 1000px) {
+      .letter {
+        font-size: 1.2rem;
+        line-height: 1.8rem;
+        padding: 0 20px;
+      }
+      .label {
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars-container"></div>
+
+  <div class="container">
+    <!-- Reveal Button -->
+    <button class="reveal-btn" id="revealBtn">Click to Reveal</button>
+
+    <!-- Hidden Letter -->
+    <div class="letter" id="letter">
+      <p>Dear Aditi,</p>
+      <p>This is a small token of love from my side as we celebrate one beautiful year together.</p>
+      <p>Thank you for being by my side, for accepting me as I am, for helping me through tough times, and for simply being you.</p>
+      <p>You are truly the best thing that has happened to me since I stepped into this school.</p>
+      <p>I hope we get to spend many more years together—growing, learning, and creating amazing memories.</p>
+      <p>I love you ! <3</p>
+      <p>– Yours always, Parth</p>
+
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline-section" id="timelineSection">
+      <h2>We, so far!</h2>
+      <div class="timeline">
+        <div class="event event1">
+          <div class="dot"></div>
+          <div class="label">
+            <div><strong>2nd August 2024</strong></div>
+            <div>Where it all began</div>
+          </div>
+        </div>
+        <div class="event event2">
+          <div class="dot"></div>
+          <div class="label">
+            <div><strong>27th August 2024</strong></div>
+            <div>We went to mandir together.</div>
+          </div>
+        </div>
+        <div class="event event3">
+          <div class="dot"></div>
+          <div class="label">
+            <div><strong>2nd December 2024</strong></div>
+            <div>Our first scooty ride!</div>
+          </div>
+        </div>
+        <div class="event event4">
+          <div class="dot"></div>
+          <div class="label">
+            <div><strong>1st January 2025</strong></div>
+            <div>Our First New Year</div>
+          </div>
+        </div>
+        <div class="event event5">
+          <div class="dot"></div>
+          <div class="label">
+            <div><strong>2nd August 2025</strong></div>
+            <div>1 year completed! 💌</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const starsContainer = document.getElementById('stars-container');
+    for (let i = 0; i < 200; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.animationDelay = `${Math.random() * 5}s`;
+      starsContainer.appendChild(star);
+    }
+
+    const revealBtn = document.getElementById('revealBtn');
+    const letter = document.getElementById('letter');
+    const timeline = document.getElementById('timelineSection');
+
+    revealBtn.addEventListener('click', () => {
+      letter.style.animation = 'fadeIn 2s ease forwards';
+      timeline.style.display = 'block';
+      revealBtn.style.opacity = 0;
+      setTimeout(() => revealBtn.style.display = 'none', 1000);
+    });
+  </script>
+</body>
+</html>
